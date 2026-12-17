@@ -1,0 +1,7 @@
+{
+  "title": "定时执行",
+  "icon": "Timer",
+  "group": "设置",
+  "order": 15,
+  "page": "index.html"
+}

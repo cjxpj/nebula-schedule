@@ -1,49 +1,40 @@
 <link rel="stylesheet" href="./style.css">
 
 <div class="sched">
-  <div class="page-head">
-    <div>
-      <h2>定时执行</h2>
-      <p>按每天固定时间、固定间隔或 Cron 表达式执行指定词库；每项任务都可以随时开关，并设置启动时是否执行一次。</p>
-    </div>
+  <div class="toolbar">
+    <span id="summary" class="nb-hint"></span>
     <div class="head-ops">
-      <button id="refresh" class="btn" type="button">刷新</button>
-      <button id="add" class="btn primary" type="button">新增任务</button>
+      <button id="refresh" class="nb-btn" type="button">刷新</button>
+      <button id="add" class="nb-btn nb-btn-primary" type="button">新增任务</button>
     </div>
   </div>
-
-  <section class="card">
-    <div class="card-head">
-      <h3>任务列表</h3>
-      <span id="summary" class="hint"></span>
-    </div>
-    <div id="empty" class="empty" hidden>还没有定时任务，点击「新增任务」创建第一条。</div>
-    <div id="list" class="list"></div>
-  </section>
+  <div id="empty" class="empty" hidden>还没有定时任务，点击「新增任务」创建第一条，或从资源管理器拖拽词库文件进来。</div>
+  <div id="list" class="list"></div>
+  <div class="drop-mask">松开鼠标添加定时任务</div>
 </div>
 
-<div id="modal" class="modal" hidden>
-  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="dialog-head">
+<div id="modal" class="nb-modal" hidden>
+  <div class="nb-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="nb-dialog-head">
       <h3 id="modalTitle">新增任务</h3>
-      <button id="closeModal" class="close" type="button" aria-label="关闭">×</button>
+      <button id="closeModal" class="nb-dialog-close" type="button" aria-label="关闭">×</button>
     </div>
-    <div class="dialog-body">
-      <div class="field">
+    <div class="nb-dialog-body">
+      <div class="nb-field">
         <label for="fName">名称</label>
         <input id="fName" type="text" placeholder="例如：每日备份（留空取词库文件名）" autocomplete="off">
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label for="fDic">词库路径</label>
         <input id="fDic" type="text" placeholder="private/task.n" autocomplete="off">
-        <span class="sub">相对数据目录的 .n / .wn 词库文件路径，例如 private/task.n</span>
+        <span class="nb-hint">相对数据目录的 .n / .wn 词库文件路径，例如 private/task.n</span>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label for="fTrigger">触发词</label>
         <input id="fTrigger" type="text" placeholder="main" autocomplete="off">
-        <span class="sub">执行词库时使用的触发词，留空默认 main</span>
+        <span class="nb-hint">执行词库时使用的触发词，留空默认 main</span>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label for="fMode">执行时间</label>
         <select id="fMode">
           <option value="daily">每天定时</option>
@@ -51,12 +42,12 @@
           <option value="cron">Cron 表达式</option>
         </select>
       </div>
-      <div id="dailyRow" class="field">
+      <div id="dailyRow" class="nb-field">
         <label for="fTime">每天执行时刻</label>
         <input id="fTime" type="text" placeholder="08:30" autocomplete="off">
-        <span class="sub">24 小时制 HH:MM，例如 08:30、21:00</span>
+        <span class="nb-hint">24 小时制 HH:MM，例如 08:30、21:00</span>
       </div>
-      <div id="intervalRow" class="field" hidden>
+      <div id="intervalRow" class="nb-field" hidden>
         <label for="fInterval">间隔时间</label>
         <div class="inline-row">
           <input id="fInterval" type="number" min="1" step="1" placeholder="5" autocomplete="off">
@@ -67,32 +58,32 @@
             <option value="d">天</option>
           </select>
         </div>
-        <span class="sub">启用或保存后从当前时间开始计算下一次执行</span>
+        <span class="nb-hint">启用或保存后从当前时间开始计算下一次执行</span>
       </div>
-      <div id="cronRow" class="field" hidden>
+      <div id="cronRow" class="nb-field" hidden>
         <label for="fCron">Cron 表达式</label>
         <input id="fCron" type="text" placeholder="0 9 * * 1-5" autocomplete="off">
-        <span class="sub">5 段：分 时 日 月 周（周 0=周日，6=周六）；支持 *、a-b、a,b、*/n</span>
+        <span class="nb-hint">5 段：分 时 日 月 周（周 0=周日，6=周六）；支持 *、a-b、a,b、*/n</span>
       </div>
       <div class="checks">
-        <label class="check"><input id="fEnabled" type="checkbox" checked> 启用任务</label>
-        <label class="check"><input id="fRunStart" type="checkbox"> 启动时执行一次</label>
-        <label class="check"><input id="fOnce" type="checkbox"> 一次性任务</label>
-        <label class="check"><input id="fAsync" type="checkbox" checked> 异步执行</label>
+        <label class="nb-check"><input id="fEnabled" type="checkbox" checked> 启用任务</label>
+        <label class="nb-check"><input id="fRunStart" type="checkbox"> 启动时执行一次</label>
+        <label class="nb-check"><input id="fOnce" type="checkbox"> 一次性任务</label>
+        <label class="nb-check"><input id="fAsync" type="checkbox" checked> 异步执行</label>
       </div>
-      <div class="field">
-        <span class="sub">「启动时执行一次」在每次客户端启动后立即运行该任务，之后仍按执行时间调度；「一次性任务」执行一次后自动停用；取消勾选「异步执行」会在调度线程里同步运行，可能阻塞其它任务。</span>
+      <div class="nb-field">
+        <span class="nb-hint">「启动时执行一次」在每次客户端启动后立即运行该任务，之后仍按执行时间调度；「一次性任务」执行一次后自动停用；取消勾选「异步执行」会在调度线程里同步运行，可能阻塞其它任务。</span>
       </div>
-      <div id="formError" class="form-error"></div>
+      <div id="formError" class="nb-error form-error"></div>
     </div>
-    <div class="dialog-foot">
-      <button id="cancel" class="btn" type="button">取消</button>
-      <button id="save" class="btn primary" type="button">保存</button>
+    <div class="nb-dialog-foot">
+      <button id="cancel" class="nb-btn" type="button">取消</button>
+      <button id="save" class="nb-btn nb-btn-primary" type="button">保存</button>
     </div>
   </div>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="nb-toast"></div>
 
 <script>
 (async function () {
@@ -100,6 +91,7 @@
   const api = nebula.apiPost
   const $ = (id) => document.getElementById(id)
   const UNIT_LABELS = { s: '秒', m: '分钟', h: '小时', d: '天' }
+  const EXPLORER_DRAG_TYPE = 'application/x-nebula-workspace-path'
 
   let items = []
   let busy = false
@@ -110,7 +102,7 @@
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
-    el.className = 'toast' + (isErr ? ' err' : '')
+    el.className = 'nb-toast' + (isErr ? ' err' : '')
     el.style.display = 'block'
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2800)
@@ -118,7 +110,7 @@
 
   function tag(text, cls) {
     const el = document.createElement('span')
-    el.className = 'tag' + (cls ? ' ' + cls : '')
+    el.className = 'nb-tag' + (cls ? ' ' + cls : '')
     el.textContent = text
     return el
   }
@@ -200,7 +192,7 @@
       ops.className = 'ops'
 
       const swLabel = document.createElement('label')
-      swLabel.className = 'sw'
+      swLabel.className = 'nb-switch'
       swLabel.title = it.enabled === true ? '已启用：点击停用' : '已停用：点击启用'
       const sw = document.createElement('input')
       sw.type = 'checkbox'
@@ -232,7 +224,7 @@
 
       const runBtn = document.createElement('button')
       runBtn.type = 'button'
-      runBtn.className = 'btn'
+      runBtn.className = 'nb-btn'
       runBtn.textContent = '立即执行'
       runBtn.title = '立即执行一次'
       runBtn.disabled = busy
@@ -254,7 +246,7 @@
 
       const editBtn = document.createElement('button')
       editBtn.type = 'button'
-      editBtn.className = 'btn'
+      editBtn.className = 'nb-btn'
       editBtn.textContent = '编辑'
       editBtn.disabled = busy
       editBtn.addEventListener('click', () => {
@@ -263,7 +255,7 @@
 
       const delBtn = document.createElement('button')
       delBtn.type = 'button'
-      delBtn.className = 'btn danger'
+      delBtn.className = 'nb-btn nb-btn-danger'
       delBtn.textContent = '删除'
       delBtn.disabled = busy
       delBtn.addEventListener('click', async () => {
@@ -386,6 +378,143 @@
 
   $('refresh').addEventListener('click', () => {
     if (!busy) load()
+  })
+
+  const schedEl = document.querySelector('.sched')
+  let dragDepth = 0
+
+  function hasFiles(e) {
+    return !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files'))
+  }
+
+  function parentExplorerPath() {
+    try {
+      const p = window.parent && window.parent.__nebulaExplorerDragPath
+      if (typeof p === 'string' && p) return p
+    } catch (e) {}
+    try {
+      const p = localStorage.getItem('nebulaExplorerDragPath')
+      if (p) return p
+    } catch (e) {}
+    return ''
+  }
+
+  function hasExplorerDrag(e) {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes(EXPLORER_DRAG_TYPE)) return true
+    return !!parentExplorerPath()
+  }
+
+  function normalizeDropPath(raw) {
+    let p = String(raw || '').trim().replace(/\\/g, '/')
+    while (p.startsWith('./')) p = p.slice(2)
+    return p
+  }
+
+  function explorerDropPath(e) {
+    let p = ''
+    try {
+      p = e.dataTransfer.getData(EXPLORER_DRAG_TYPE)
+    } catch (err) {}
+    if (!p) p = parentExplorerPath()
+    if (!p) {
+      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || [])
+      if (!files.length) {
+        try {
+          p = e.dataTransfer.getData('text/plain')
+        } catch (err) {}
+      }
+    }
+    return normalizeDropPath(p)
+  }
+
+  function applyDroppedDict(path) {
+    if (!$('modal').hidden) {
+      $('fDic').value = path
+      $('formError').textContent = ''
+    } else {
+      openModal({ dic: path })
+    }
+    toast('已添加词库：' + path)
+  }
+
+  async function resolveAndApplyDic(payload) {
+    if (busy) return
+    busy = true
+    try {
+      const res = await api({ type: 'sched_resolve', data: payload }, { noRetry: true, timeout: 15000 })
+      const path = res && res.path ? String(res.path) : ''
+      if (!path) {
+        toast('本地找不到此文件', true)
+        return
+      }
+      applyDroppedDict(path)
+    } catch (e) {
+      toast((e && e.message ? e.message : e) || '本地找不到此文件', true)
+    } finally {
+      busy = false
+    }
+  }
+
+  document.addEventListener('dragenter', (e) => {
+    if (!hasExplorerDrag(e) && !hasFiles(e)) return
+    e.preventDefault()
+    dragDepth++
+    if (!$('modal').hidden) return
+    if (!busy) schedEl.classList.add('over')
+  })
+  document.addEventListener('dragover', (e) => {
+    if (!hasExplorerDrag(e) && !hasFiles(e)) return
+    e.preventDefault()
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'
+  })
+  document.addEventListener('dragleave', (e) => {
+    if (!hasExplorerDrag(e) && !hasFiles(e)) return
+    dragDepth = Math.max(0, dragDepth - 1)
+    if (dragDepth === 0 || e.relatedTarget === null) {
+      dragDepth = 0
+      schedEl.classList.remove('over')
+    }
+  })
+  document.addEventListener('drop', (e) => {
+    if (!hasExplorerDrag(e) && !hasFiles(e)) return
+    e.preventDefault()
+    e.stopPropagation()
+    dragDepth = 0
+    schedEl.classList.remove('over')
+    if (busy) return
+    if (hasExplorerDrag(e)) {
+      const path = explorerDropPath(e)
+      try {
+        localStorage.removeItem('nebulaExplorerDragPath')
+      } catch (err) {}
+      if (!path) {
+        toast('本地找不到此文件', true)
+        return
+      }
+      resolveAndApplyDic({ path })
+      return
+    }
+    const files = Array.from((e.dataTransfer && e.dataTransfer.files) || [])
+    if (!files.length) {
+      toast('没有检测到可添加的词库文件', true)
+      return
+    }
+    const f = files.find((x) => /\.(n|wn)$/i.test(x.name || '')) || files[0]
+    if (!/\.(n|wn)$/i.test(f.name || '')) {
+      toast('只能拖入 .n / .wn 词库文件', true)
+      return
+    }
+    resolveAndApplyDic({
+      file_name: f.name || '',
+      size: f.size == null ? '' : f.size,
+      mtime: f.lastModified ? Math.floor(f.lastModified / 1000) : '',
+    })
+  })
+  window.addEventListener('dragover', (e) => {
+    if (hasExplorerDrag(e) || hasFiles(e)) e.preventDefault()
+  })
+  window.addEventListener('drop', (e) => {
+    if (hasExplorerDrag(e) || hasFiles(e)) e.preventDefault()
   })
 
   function poll() {

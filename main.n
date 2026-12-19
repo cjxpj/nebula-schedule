@@ -14,5 +14,6 @@
     $面事.监听 sched_toggle %函数@切换任务%$
     $面事.监听 sched_remove %函数@删除任务%$
     $面事.监听 sched_run %函数@立即执行任务%$
+    $面事.监听 sched_resolve %函数@定位词库%$
 如果尾
 $调度启动$
